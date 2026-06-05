@@ -1,8 +1,8 @@
 # 💫 About Me:
-👋 I'm Kartikey Verma, a software developer passionate about building scalable, efficient, and high-performance applications.
-🚀 Interested in full-stack development, software engineering, and creating impactful digital solutions.
-💻 Transforming ideas into reliable applications through clean code, thoughtful design, and modern technologies.
-⚡ Continuously learning, exploring new technologies, and strengthening problem-solving skills to build better software.
+👋 I'm Kartikey Verma, a software developer passionate about building scalable, efficient, and high-performance applications.<br>
+🚀 Interested in full-stack development, software engineering, and creating impactful digital solutions.<br>
+💻 Transforming ideas into reliable applications through clean code, thoughtful design, and modern technologies.<br>
+⚡ Continuously learning, exploring new technologies, and strengthening problem-solving skills to build better software.<br>
 🛠️ Driven by the challenge of solving real-world problems and delivering meaningful user experiences.
 
 ## 🌐 Socials:
