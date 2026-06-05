@@ -1,5 +1,5 @@
 # 💫 About Me:
-I'm Kartikey Verma, a software developer with a strong interest in building scalable, efficient, and high-performance applications.<br><br>💻 Proficient in Java, Node.js, Express.js, JavaScript, MySQL, HTML, CSS, and Git, with experience developing modern web applications and RESTful APIs.<br>🚀 Passionate about backend engineering, software architecture, database design, and creating reliable solutions to real-world challenges.<br>🌱 Continuously expanding my technical expertise by exploring emerging technologies, development best practices, and system design principles.<br><br>📌 Committed to writing clean, maintainable code and building impactful projects that deliver meaningful user experiences.
+I'm Kartikey Verma, a software developer with a strong interest in building scalable, efficient, and high-performance applications.<br><br>💻 Proficient in Java, Node.js, Express.js, JavaScript, MySQL, HTML, CSS, and Git, with experience developing modern web applications and RESTful APIs.<br>🚀 Passionate about backend engineering, software architecture, database design, and creating reliable solutions to real-world challenges.<br>🌱 Continuously expanding my technical expertise by exploring emerging technologies, development best practices, and system design principles.<br>📌 Committed to writing clean, maintainable code and building impactful projects that deliver meaningful user experiences.
 
 
 ## 🌐 Socials:
@@ -11,15 +11,3 @@ I'm Kartikey Verma, a software developer with a strong interest in building scal
 ![](https://github-readme-stats.shion.dev/api?username=Kartikeyverma26&theme=default&hide_border=true&include_all_commits=false&count_private=false)<br/>
 ![](https://streak-stats.demolab.com/?user=Kartikeyverma26&theme=default&hide_border=true)<br/>
 ![](https://github-readme-stats.shion.dev/api/top-langs/?username=Kartikeyverma26&theme=default&hide_border=true&include_all_commits=false&count_private=false&layout=compact)
-
-## 🏆 GitHub Trophies
-![](https://github-profile-trophy.vercel.app/?username=Kartikeyverma26&theme=default&no-frame=false&no-bg=true&margin-w=4)
-
-### ✍️ Random Dev Quote
-![](https://quotes-github-readme.vercel.app/api?type=horizontal&theme=light)
-
-### 🔝 Top Contributed Repo
-![](https://github-contributor-stats.vercel.app/api?username=Kartikeyverma26&limit=5&theme=default&combine_all_yearly_contributions=true)
-
----
-[![](https://komarev.com/ghpvc/?username=Kartikeyverma26&icon=0&color=0)](https://visitcount.itsvg.in)
