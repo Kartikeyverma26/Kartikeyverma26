@@ -1,6 +1,9 @@
 # 💫 About Me:
-I'm Kartikey Verma, a software developer with a strong interest in building scalable, efficient, and high-performance applications.<br><br>💻 Proficient in Java, Node.js, Express.js, JavaScript, MySQL, HTML, CSS, and Git, with experience developing modern web applications and RESTful APIs.<br>🚀 Passionate about backend engineering, software architecture, database design, and creating reliable solutions to real-world challenges.<br>🌱 Continuously expanding my technical expertise by exploring emerging technologies, development best practices, and system design principles.<br>📌 Committed to writing clean, maintainable code and building impactful projects that deliver meaningful user experiences.
-
+👋 I'm Kartikey Verma, a software developer passionate about building scalable, efficient, and high-performance applications.
+🚀 Interested in full-stack development, software engineering, and creating impactful digital solutions.
+💻 Transforming ideas into reliable applications through clean code, thoughtful design, and modern technologies.
+⚡ Continuously learning, exploring new technologies, and strengthening problem-solving skills to build better software.
+🛠️ Driven by the challenge of solving real-world problems and delivering meaningful user experiences.
 
 ## 🌐 Socials:
 [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white)](https://instagram.com/_kartikey_verma26) [![X](https://img.shields.io/badge/X-black.svg?logo=X&logoColor=white)](https://x.com/kartikey_verma2) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:kartikeyvermam416@gmail.com) 
