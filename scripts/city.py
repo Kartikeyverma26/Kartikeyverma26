@@ -2,7 +2,7 @@
 with stars, forks, repos, top languages, commits, PRs and streaks. Real data from the GitHub
 GraphQL API. Standard library only.
 
-Usage: GITHUB_TOKEN=... python3 scripts/city.py <github-user> <output.svg>
+Usage: GITHUB_TOKEN=... python3 scripts/city.py <github-user> <output.svg> [--accent "#d7ff3c"]
 """
 import datetime as dt
 import json
@@ -10,6 +10,8 @@ import math
 import os
 import sys
 import urllib.request
+
+ACCENT = "#d7ff3c"  # set with --accent
 
 QUERY = """
 query($login: String!, $after: String) {
@@ -125,7 +127,7 @@ def render(d):
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
          '<defs><radialGradient id="sky" cx="35%" cy="25%" r="95%"><stop offset="0" stop-color="#1a1f48"/><stop offset=".55" stop-color="#0a0b1f"/><stop offset="1" stop-color="#03030a"/></radialGradient>'
          '<linearGradient id="shoot" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>'
-         '<radialGradient id="halo"><stop offset="0" stop-color="#d7ff3c" stop-opacity=".55"/><stop offset="1" stop-color="#d7ff3c" stop-opacity="0"/></radialGradient></defs>',
+         f'<radialGradient id="halo"><stop offset="0" stop-color="{ACCENT}" stop-opacity=".55"/><stop offset="1" stop-color="{ACCENT}" stop-opacity="0"/></radialGradient></defs>',
          f'<rect width="{W}" height="{H}" rx="18" fill="url(#sky)"/>']
 
     # sky: twinkling stars and two shooting stars
@@ -180,15 +182,15 @@ def render(d):
         lx = px - 190 if left else px + 30
         ly = py - 62
         inner = (f'<circle cx="{px:.1f}" cy="{py:.1f}" r="26" fill="url(#halo)"><animate attributeName="r" values="18;34;18" dur="2s" repeatCount="indefinite"/></circle>'
-                 f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="#d7ff3c"/>'
-                 f'<path d="M{px:.1f} {py:.1f} L{lx + (160 if left else 0):.1f} {ly + 24:.1f}" stroke="#d7ff3c" stroke-width="1.5" stroke-dasharray="3 3"/>'
-                 f'<rect x="{lx:.1f}" y="{ly:.1f}" width="160" height="48" rx="10" fill="#0f0f16" stroke="#d7ff3c" stroke-opacity=".6"/>'
-                 f'<text x="{lx + 12:.1f}" y="{ly + 20:.1f}" {MONO} font-size="12" fill="#d7ff3c">best day · {day}</text>'
+                 f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4" fill="{ACCENT}"/>'
+                 f'<path d="M{px:.1f} {py:.1f} L{lx + (160 if left else 0):.1f} {ly + 24:.1f}" stroke="{ACCENT}" stroke-width="1.5" stroke-dasharray="3 3"/>'
+                 f'<rect x="{lx:.1f}" y="{ly:.1f}" width="160" height="48" rx="10" fill="#0f0f16" stroke="{ACCENT}" stroke-opacity=".6"/>'
+                 f'<text x="{lx + 12:.1f}" y="{ly + 20:.1f}" {MONO} font-size="12" fill="{ACCENT}">best day · {day}</text>'
                  f'<text x="{lx + 12:.1f}" y="{ly + 39:.1f}" {FONT} font-size="15" font-weight="700" fill="#fff">{d["peak"]["contributionCount"]} contributions</text>')
         o.append(appear(inner, b + 1.4, 8))
 
     # headline
-    o.append(f'<text x="44" y="56" {MONO} font-size="15" fill="#d7ff3c">~/year-in-code</text>')
+    o.append(f'<text x="44" y="56" {MONO} font-size="15" fill="{ACCENT}">~/year-in-code</text>')
     o.append(countup(44, 108, d["total"], .4, 46, "#ffffff"))
     o.append(appear(f'<text x="44" y="136" {FONT} font-size="17" fill="#a9adc6">contributions in the last 12 months · {d["active"]} active days</text>', 1.2, 6))
 
@@ -204,7 +206,7 @@ def render(d):
                  f'<text x="{x + 14}" y="{y + 24}" {FONT} font-size="13" fill="#a9adc6">{label}</text>'
                  f'<text x="{x + 14}" y="{y + 74}" {MONO} font-size="10.5" fill="#6d7190">{sub}</text>')
         o.append(appear(inner, b))
-        o.append(countup(x + 14, y + 57, val, b + .3, 28, "#d7ff3c" if i < 2 else "#ffffff"))
+        o.append(countup(x + 14, y + 57, val, b + .3, 28, ACCENT if i < 2 else "#ffffff"))
 
     # languages: donut that draws itself, then turns slowly
     total = sum(v[0] for _, v in d["langs"]) or 1
@@ -237,7 +239,12 @@ def render(d):
 
 
 if __name__ == "__main__":
-    login, out = sys.argv[1], sys.argv[2]
+    args = sys.argv[1:]
+    if "--accent" in args:
+        i = args.index("--accent")
+        ACCENT = args[i + 1]
+        del args[i:i + 2]
+    login, out = args[0], args[1]
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise SystemExit("Set GITHUB_TOKEN")

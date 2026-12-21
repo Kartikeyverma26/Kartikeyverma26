@@ -1,0 +1,63 @@
+
+{
+  "username": "Kartikeyverma26",
+  "name": "Kartikey Verma",
+  "accent": "#d7ff3c",
+  "roles": [
+    "Full Stack Developer",
+    "Computer Science Student"
+  ],
+  "chips": [
+    "Java",
+    "React",
+    "Spring Boot",
+    "DSA"
+  ],
+  "headlines": [
+    "Turning ideas into experiences.",
+    "Building full-stack applications with Java and React.",
+    "Learning, building and solving problems."
+  ],
+  "about": "Computer Science student at GLA University passionate about building practical web applications. I work with Java, Spring Boot, React, JavaScript and MySQL, while continuously improving my problem-solving and development skills.",
+  "now": "Building projects, exploring backend development and practicing DSA.",
+  "links": [],
+  "work_subtitle": "Things I've built",
+  "projects": [
+    {
+      "repo": "My-Portfolio",
+      "description": "A personal portfolio showcasing my skills and development projects.",
+      "language": "JavaScript",
+      "language_color": "#f1e05a"
+    },
+    {
+      "repo": "ExportNest",
+      "description": "An export management platform for shipments, products and clients.",
+      "language": "JavaScript",
+      "language_color": "#f1e05a"
+    },
+    {
+      "repo": "EduResult",
+      "description": "A student result management application.",
+      "language": "JavaScript",
+      "language_color": "#f1e05a"
+    },
+    {
+      "repo": "Notes-Tasks",
+      "description": "A simple application for managing notes and daily tasks.",
+      "language": "CSS",
+      "language_color": "#563d7c"
+    }
+  ],
+  "tools": [
+    "java",
+    "spring",
+    "javascript",
+    "react",
+    "nodejs",
+    "mysql",
+    "html",
+    "css",
+    "git",
+    "github"
+  ]
+}

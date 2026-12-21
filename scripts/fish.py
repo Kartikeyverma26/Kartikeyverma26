@@ -3,7 +3,7 @@ Every day with contributions stays as it is. The fish swims only through the emp
 a small food dot in each one, then the food comes back and it loops.
 Real data from the GitHub GraphQL API. Standard library only.
 
-Usage: GITHUB_TOKEN=... python3 scripts/fish.py <github-user> <output.svg>
+Usage: GITHUB_TOKEN=... python3 scripts/fish.py <github-user> <output.svg> [--accent "#d7ff3c"]
 """
 import math
 import os
@@ -16,7 +16,17 @@ P, S = 15, 12            # cell pitch, cell size
 GX, GY = 34, 62          # grid origin inside the panel
 SPEED = 68.0             # px per second: a calm swim
 SCALE = 1.25             # fish size
-CELLS = ["#ffffff", "#2c4a0e", "#4b7410", "#8cc21a", "#d7ff3c"]
+ACCENT = "#d7ff3c"  # set with --accent
+
+
+def palette(accent):
+    """Empty-day tile + four contribution levels, mixed from the accent into the tank colour."""
+    a = [int(accent[i:i + 2], 16) for i in (1, 3, 5)]
+    base = (11, 18, 48)
+    return ["#ffffff"] + ["#" + "".join(f"{round(b + (x - b) * t):02x}" for x, b in zip(a, base)) for t in (.22, .42, .68)] + [accent]
+
+
+CELLS = palette(ACCENT)
 FOOD = "#9fe8ff"
 MONO = 'font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"'
 
@@ -166,7 +176,7 @@ def render(weeks, total):
                  f'<animateMotion {motion}/></circle>')
     o.append(f'<g><g transform="scale({SCALE})">{fish_shape()}</g><animateMotion {motion}/></g>')
 
-    o.append(f'<text x="{GX}" y="36" {MONO} font-size="14" font-weight="600" fill="#d7ff3c">~/fish-tank</text>')
+    o.append(f'<text x="{GX}" y="36" {MONO} font-size="14" font-weight="600" fill="{ACCENT}">~/fish-tank</text>')
     o.append(f'<text x="{W - GX}" y="36" {MONO} font-size="12" fill="#8f9bc4" text-anchor="end">the fish only eats empty days. the commits stay.</text>')
     o.append(f'<text x="{GX}" y="{H - 18}" {MONO} font-size="12" fill="#8f9bc4">{active} active days · {total:,} contributions · {len(empty)} empty days of fish food</text>')
     o.append(f'<text x="{W - GX}" y="{H - 18}" {MONO} font-size="12" fill="#5d6890" text-anchor="end">refilled daily</text>')
@@ -175,7 +185,13 @@ def render(weeks, total):
 
 
 if __name__ == "__main__":
-    login, out = sys.argv[1:3]
+    args = sys.argv[1:]
+    if "--accent" in args:
+        i = args.index("--accent")
+        ACCENT = args[i + 1]
+        CELLS[:] = palette(ACCENT)
+        del args[i:i + 2]
+    login, out = args[0], args[1]
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         raise SystemExit("Set GITHUB_TOKEN")
