@@ -1,4 +1,3 @@
-
 {
   "username": "Kartikeyverma26",
   "name": "Kartikey Verma",
@@ -18,34 +17,42 @@
     "Building full-stack applications with Java and React.",
     "Learning, building and solving problems."
   ],
-  "about": "Computer Science student at GLA University passionate about building practical web applications. I work with Java, Spring Boot, React, JavaScript and MySQL, while continuously improving my problem-solving and development skills.",
-  "now": "Building projects, exploring backend development and practicing DSA.",
+  "about": "I'm a computer science student at GLA University. I build full-stack web apps with React, Node.js and Spring Boot.",
+  "now": "I'm working on resume editing, library management and data structures in Java.",
   "links": [],
   "work_subtitle": "Things I've built",
   "projects": [
     {
-      "repo": "My-Portfolio",
-      "description": "A personal portfolio showcasing my skills and development projects.",
-      "language": "JavaScript",
-      "language_color": "#f1e05a"
+      "id": 1509230293,
+      "repo": "ResumeIntel-Resume-builder-AI-review",
+      "name": "ResumeIntel",
+      "description": "Build a resume with a live preview and compare it with a job posting using Gemini.",
+      "stack": "React / Express / Gemini",
+      "card": "assets/project-1.svg"
     },
     {
+      "id": 1509210509,
+      "repo": "StackTrack---Library-Management-System",
+      "name": "StackTrack",
+      "description": "Track library copies, check out books and find overdue loans across separate libraries.",
+      "stack": "Node.js / Express / MongoDB",
+      "card": "assets/project-2.svg"
+    },
+    {
+      "id": 1258255186,
       "repo": "TradeX",
-      "description": "An export management platform for shipments, products and clients.",
-      "language": "JavaScript",
-      "language_color": "#f1e05a"
+      "name": "TradeX",
+      "description": "Manage product catalogs and clients, then track shipments from order to delivery.",
+      "stack": "Java / JavaScript / CSS",
+      "card": "assets/project-3.svg"
     },
     {
+      "id": 1505356778,
       "repo": "EduResult",
-      "description": "A student result management application.",
-      "language": "JavaScript",
-      "language_color": "#f1e05a"
-    },
-    {
-      "repo": "Notes-Tasks",
-      "description": "A simple application for managing notes and daily tasks.",
-      "language": "CSS",
-      "language_color": "#563d7c"
+      "name": "EduResult",
+      "description": "Publish student results and compare academic performance across courses.",
+      "stack": "Node.js / Express / MongoDB",
+      "card": "assets/project-4.svg"
     }
   ],
   "tools": [
