@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Kartikeyverma26?tab=repositories&amp;sort=updated"><img src="profile/recent.svg" width="100%" alt="Recent pushes to ResumeIntel, Frontend-Dev, Tic-Tac-Toe, Stone-Paper-Scissors, random-color-generator, Backend-Dev"></a>
+  <a href="https://myportfolio-silk-nine-11.vercel.app/"><img src="assets/portfolio.svg" width="100%" alt="Open my portfolio and try the interactive project demos."></a>
 </p>
 <!-- projects:end -->
 

@@ -9,7 +9,7 @@ on:
     paths:
       - Readme.md
       - profile.json
-      - assets/header-work.svg
+      - assets/portfolio.svg
       - scripts/projects.py
       - .github/workflows/projects.yml
 
@@ -34,10 +34,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Publish changed project details
         run: |
-          git add -- Readme.md profile/recent.svg
+          git add -- Readme.md
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh public project activity"
+          git commit -m "Refresh featured project links and order"
           git pull --rebase origin main
           git push origin HEAD:main
