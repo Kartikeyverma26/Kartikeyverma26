@@ -18,10 +18,11 @@
   <a href="https://github.com/Kartikeyverma26/EduResult"><img src="assets/project-4.svg" width="49%" alt="EduResult - Publish student results and compare academic performance across courses."></a>
 </p>
 
-<p align="center">
-  <a href="https://myportfolio-silk-nine-11.vercel.app/"><img src="assets/portfolio.svg" width="100%" alt="Open my portfolio and try the interactive project demos."></a>
-</p>
 <!-- projects:end -->
+
+<p align="center">
+  <a href="https://myportfolio-xi-beige-47.vercel.app/"><img src="assets/portfolio.svg" width="100%" alt="Open my portfolio and try the interactive project demos."></a>
+</p>
 
 <p align="center">
   <img src="assets/tools.svg" width="100%" alt="Tools I use: java, spring, javascript, react, nodejs, mysql, html, css, git, github">

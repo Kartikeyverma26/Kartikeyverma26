@@ -42,12 +42,6 @@ def render(cfg, repos):
         lines += ['<p align="center">',
                   '  <img src="assets/header-work.svg" width="100%" alt="Featured work">',
                   '</p>', '', '<p align="center">', *cards, '</p>', '']
-    if 1505425997 in by_id:
-        lines += ['<p align="center">',
-                  '  <a href="https://myportfolio-silk-nine-11.vercel.app/">'
-                  '<img src="assets/portfolio.svg" width="100%" '
-                  'alt="Open my portfolio and try the interactive project demos."></a>',
-                  '</p>']
     return "\n".join([*lines, END])
 
 
