@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/Kartikeyverma26/My-Portfolio"><img src="assets/project-1.svg" width="49%" alt="My-Portfolio: A personal portfolio showcasing my skills and development projects."></a>
-  <a href="https://github.com/Kartikeyverma26/ExportNest"><img src="assets/project-2.svg" width="49%" alt="ExportNest: An export management platform for shipments, products and clients."></a>
+  <a href="https://github.com/Kartikeyverma26/TradeX"><img src="assets/project-2.svg" width="49%" alt="TradeX: An export management platform for shipments, products and clients."></a>
   <a href="https://github.com/Kartikeyverma26/EduResult"><img src="assets/project-3.svg" width="49%" alt="EduResult: A student result management application."></a>
   <a href="https://github.com/Kartikeyverma26/Notes-Tasks"><img src="assets/project-4.svg" width="49%" alt="Notes-Tasks: A simple application for managing notes and daily tasks."></a>
 </p>
