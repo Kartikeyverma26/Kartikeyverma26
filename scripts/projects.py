@@ -42,16 +42,40 @@ def render(cfg, repos):
         lines += ['<p align="center">',
                   '  <img src="assets/header-work.svg" width="100%" alt="Featured work">',
                   '</p>', '', '<p align="center">', *cards, '</p>', '']
-    lines += ["## Recently updated repositories", "",
-              "| Project | Primary language | Last push (UTC) |",
-              "| --- | --- | --- |"]
-    latest = sorted(repos, key=lambda r: (r["pushed_at"], r["id"]), reverse=True)
-    for repo in latest[:6]:
-        name = html.escape(names.get(repo["id"], repo["name"]))
-        pushed = repo["pushed_at"][:16].replace("T", " ")
-        language = html.escape(repo["language"] or "Other")
-        lines.append(f'| <a href="{repo["html_url"]}">{name}</a> | {language} | {pushed} |')
-    return "\n".join([*lines, "", END])
+    latest = sorted(repos, key=lambda r: (r["pushed_at"], r["id"]), reverse=True)[:6]
+    labels = [names.get(r["id"], r["name"]) for r in latest]
+    recent_panel(latest, labels)
+    alt = html.escape("Recent pushes to " + ", ".join(labels))
+    url = f'https://github.com/{cfg["username"]}?tab=repositories&amp;sort=updated'
+    lines += ['<p align="center">',
+              f'  <a href="{url}"><img src="profile/recent.svg" width="100%" alt="{alt}"></a>',
+              '</p>', END]
+    return "\n".join(lines)
+
+
+def recent_panel(repos, labels):
+    # Reuse the profile banner's embedded fonts, background and animated edge.
+    banner = Path("assets/header-work.svg").read_text(encoding="utf-8")
+    opening, rest = banner.split("<style>", 1)
+    opening = opening.split('aria-label=')[0] + 'aria-label="Recent pushes">'
+    opening = opening.replace("1200 64", "1200 228").replace('height="64"', 'height="228"')
+    header, edge = rest.split('<rect y="61"', 1)
+    header = header.replace('height="64"', 'height="228"').replace("~/featured-work", "~/recent-pushes")
+    header = header.replace("Things I&#x27;ve built", "Last push in UTC")
+    parts = [opening, "<style>", header]
+    for i, (repo, label) in enumerate(zip(repos, labels)):
+        x, y = 34 + 386 * (i % 3), 88 + 76 * (i // 3)
+        short = label if len(label) <= 26 else label[:25] + "?"
+        stamp = repo["pushed_at"][:16].replace("T", "  ")
+        lang = (repo["language"] or "Other")[:18]
+        parts.extend([
+            f'<text x="{x}" y="{y}" class="sg" fill="#fff" font-size="23">{html.escape(short)}</text>',
+            f'<circle cx="{x+5}" cy="{y+22}" r="4" fill="#d7ff3c"/>',
+            f'<text x="{x+18}" y="{y+27}" class="in" fill="#b4b4d0" font-size="15">'
+            f'{html.escape(lang)} &#183; {stamp}</text>',
+        ])
+    parts += ['<rect y="225"', edge.replace('height="62.5"', 'height="226.5"')]
+    Path("profile/recent.svg").write_text("".join(parts), encoding="utf-8")
 
 
 def main():
