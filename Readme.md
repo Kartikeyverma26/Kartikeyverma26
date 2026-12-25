@@ -12,8 +12,8 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/Kartikeyverma26/StackTrack-Library-Management-System"><img src="assets/project-2.svg" width="49%" alt="StackTrack - Track library copies, check out books and find overdue loans across separate libraries."></a>
   <a href="https://github.com/Kartikeyverma26/ResumeIntel-Resume-builder-AI-review"><img src="assets/project-1.svg" width="49%" alt="ResumeIntel - Build a resume with a live preview and compare it with a job posting using Gemini."></a>
-  <a href="https://github.com/Kartikeyverma26/StackTrack---Library-Management-System"><img src="assets/project-2.svg" width="49%" alt="StackTrack - Track library copies, check out books and find overdue loans across separate libraries."></a>
   <a href="https://github.com/Kartikeyverma26/TradeX"><img src="assets/project-3.svg" width="49%" alt="TradeX - Manage product catalogs and clients, then track shipments from order to delivery."></a>
   <a href="https://github.com/Kartikeyverma26/EduResult"><img src="assets/project-4.svg" width="49%" alt="EduResult - Publish student results and compare academic performance across courses."></a>
 </p>
